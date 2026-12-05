@@ -67,8 +67,8 @@ def base_url(value: str) -> str:
     return value
 
 
-def read_first_episodes(csv_path: Path) -> list[tuple[int, str]]:
-    """Read only the first 20 numbered rows with non-empty NTU URLs."""
+def read_first_episodes(csv_path: Path, count: int) -> list[tuple[int, str]]:
+    """Read the requested first numbered rows with non-empty NTU URLs."""
     episodes: list[tuple[int, str]] = []
     with csv_path.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
@@ -78,7 +78,7 @@ def read_first_episodes(csv_path: Path) -> list[tuple[int, str]]:
             raise ValueError(f"{csv_path} is missing CSV columns: {', '.join(sorted(missing))}")
 
         for row in reader:
-            if len(episodes) == MAX_EPISODES:
+            if len(episodes) == count:
                 break
             try:
                 index = int((row.get("index") or "").strip())
@@ -90,14 +90,14 @@ def read_first_episodes(csv_path: Path) -> list[tuple[int, str]]:
             public_url(source_url, f"episode {index} ntu_link")
             episodes.append((index, source_url))
 
-    if len(episodes) < MAX_EPISODES:
-        raise ValueError(f"{csv_path} contains only {len(episodes)} usable episodes; {MAX_EPISODES} are required")
+    if len(episodes) < count:
+        raise ValueError(f"{csv_path} contains only {len(episodes)} usable episodes; {count} are required")
 
     indexes = [index for index, _ in episodes]
-    if indexes != list(range(1, MAX_EPISODES + 1)):
-        raise ValueError(f"The first {MAX_EPISODES} CSV rows must be episodes 1 through {MAX_EPISODES}")
-    if len({url for _, url in episodes}) != MAX_EPISODES:
-        raise ValueError("The first 20 episodes must have unique enclosure URLs")
+    if indexes != list(range(1, count + 1)):
+        raise ValueError(f"The first {count} CSV rows must be episodes 1 through {count}")
+    if len({url for _, url in episodes}) != count:
+        raise ValueError(f"The first {count} episodes must have unique enclosure URLs")
     return episodes
 
 
@@ -227,6 +227,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", type=Path, default=Path("youtube_links.csv"), help="Input CSV (default: youtube_links.csv)")
     parser.add_argument("--output", type=Path, default=Path("podcast.xml"), help="RSS output (default: podcast.xml)")
     parser.add_argument(
+        "--count",
+        type=int,
+        default=MAX_EPISODES,
+        help=f"Number of episodes from the beginning (default: {MAX_EPISODES}, maximum: {MAX_EPISODES})",
+    )
+    parser.add_argument(
         "--public-base-url",
         required=True,
         help="Public directory URL containing podcast.xml and cover.jpg, without a trailing slash",
@@ -248,14 +254,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    if args.timeout <= 0:
-        print("--timeout must be positive", file=sys.stderr)
+    if args.timeout <= 0 or not 1 <= args.count <= MAX_EPISODES:
+        print(f"--timeout must be positive and --count must be between 1 and {MAX_EPISODES}", file=sys.stderr)
         return 2
 
     try:
         public_base = base_url(args.public_base_url)
         cover_url = public_url(args.cover_url or f"{public_base}/cover.jpg", "--cover-url")
-        source_rows = read_first_episodes(args.input)
+        source_rows = read_first_episodes(args.input, args.count)
         episodes: list[Episode] = []
         for index, source_url in source_rows:
             print(f"Checking episode {index:02d}: {source_url}", file=sys.stderr)

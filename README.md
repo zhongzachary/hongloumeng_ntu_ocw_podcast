@@ -1,10 +1,11 @@
 # NTU OCW podcast feed
 
 This repository contains a dependency-free `uv` script that generates an Apple
-Podcasts-compatible RSS video feed for the first 20 NTU OCW MP4 links in
-`youtube_links.csv`. The script uses the NTU URLs as enclosures, and checks each
-URL with `HEAD` and `Range: bytes=0-0` before writing the feed. It will not write
-an RSS file with guessed byte lengths.
+Podcasts-compatible RSS video feed for the first NTU OCW MP4 links in
+`youtube_links.csv` (20 by default, or fewer with `--count`). The script uses
+the NTU URLs as enclosures, and checks each URL with `HEAD` and
+`Range: bytes=0-0` before writing the feed. It will not write an RSS file with
+guessed byte lengths.
 
 The feed and cover URLs are intentionally supplied at generation time because a
 GitHub username, repository name, branch, and Pages URL are not known from the

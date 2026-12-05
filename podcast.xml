@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>紅樓夢｜Red Chamber Dreams</title>
+    <link>https://ocw.aca.ntu.edu.tw/courses/101S120</link>
+    <description>NTU OpenCourseWare video lectures for 紅樓夢（Red Chamber Dreams）。 Source course: https://ocw.aca.ntu.edu.tw/courses/101S120. Shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. This feed is an independent experiment and does not imply endorsement by NTU.</description>
+    <language>zh-TW</language>
+    <copyright>National Taiwan University OpenCourseWare</copyright>
+    <itunes:author>國立臺灣大學開放式課程</itunes:author>
+    <itunes:summary>NTU OpenCourseWare video lectures on 紅樓夢（Red Chamber Dreams）。</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:image href="https://raw.githubusercontent.com/zhongzachary/hongloumeng_ntu_ocw_podcast/main/cover.jpg" />
+    <itunes:category text="Education" />
+    <item>
+      <title>紅樓夢：第 01 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:01</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 01 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 01 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2759/101S120_YT01V01.mp4" length="176891561" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 02 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:02</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 02 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 02 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2762/101S120_YT02V01.mp4" length="200489455" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 03 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:03</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 03 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 03 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2765/101S120_YT03V01.mp4" length="436454296" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 04 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:04</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 04 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 04 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2768/101S120_YT04V01.mp4" length="377191270" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 05 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:05</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 05 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 05 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2772/101S120_YT05V01.mp4" length="202202248" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 06 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:06</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 06 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 06 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2775/101S120_YT06V01.mp4" length="147598700" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 07 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:07</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 07 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 07 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2779/101S120_YT07V01.mp4" length="209843586" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 08 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:08</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 08 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 08 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2783/101S120_YT08V01.mp4" length="337514550" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 09 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:09</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 09 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 09 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2788/101S120_YT09V01.mp4" length="289989766" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>9</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 10 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:10</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 10 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 10 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2793/101S120_YT10V01.mp4" length="288680725" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>10</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 11 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:11</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 11 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 11 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2798/101S120_YT11V01.mp4" length="205580156" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 12 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:12</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 12 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 12 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2803/101S120_YT12V01.mp4" length="334776380" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>12</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 13 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:13</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 13 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 13 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2809/101S120_YT13V01.mp4" length="388654837" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>13</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 14 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:14</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 14 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 14 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2813/101S120_YT14V01.mp4" length="317520744" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>14</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>紅樓夢：第 15 講</title>
+      <guid isPermaLink="false">urn:ntu-ocw:101S120:episode:15</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>紅樓夢（Red Chamber Dreams），第 15 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</description>
+      <content:encoded>紅樓夢（Red Chamber Dreams），第 15 講。 Video source: National Taiwan University OpenCourseWare. This recording is shared under CC BY-NC-SA 3.0 Taiwan: https://creativecommons.org/licenses/by-nc-sa/3.0/tw/. The MP4 is used as provided; no other changes were made.</content:encoded>
+      <enclosure url="https://ocw.aca.ntu.edu.tw/uploads/course_item_file/file/2817/101S120_YT15V01.mp4" length="348542450" type="video/mp4" />
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>15</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
