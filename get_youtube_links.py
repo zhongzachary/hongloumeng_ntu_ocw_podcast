@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export embedded YouTube links from NTU OCW course pages to CSV."""
+"""Export YouTube and NTU video links from NTU OCW course pages to CSV."""
 
 from __future__ import annotations
 
@@ -11,36 +11,70 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 
 COURSE_PAGE = "https://ocw.aca.ntu.edu.tw/courses/101S120/{index}"
-NTU_DOMAIN = "https://ocw.aca.ntu.edu.tw"
-COURSE_CODE = "101S120"
-USER_AGENT = "ntu-ocw-youtube-link-exporter/1.0"
+USER_AGENT = "ntu-ocw-youtube-link-exporter/1.1"
 
 
 class CoursePageParser(HTMLParser):
-    """Collect both video providers' details from one course-page response."""
+    """Collect the title, YouTube iframe, and 來源2 page from a course page."""
 
     def __init__(self) -> None:
         super().__init__()
+        self.title_parts: list[str] = []
         self.youtube_sources: list[str] = []
-        self.file_video_ids: list[str] = []
+        self.source_page_urls: list[str] = []
+        self._in_title = False
+        self._source_link_href: Optional[str] = None
+        self._source_link_text: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
         attributes = dict(attrs)
-        if tag.lower() == "iframe":
+        tag = tag.lower()
+        if tag == "h2" and "course-item-title" in attributes.get("class", "").split():
+            self._in_title = True
+        elif tag == "iframe":
             source = attributes.get("src")
             if source and ("youtube" in source.lower() or "youtu.be" in source.lower()):
                 self.youtube_sources.append(source)
-        elif tag.lower() == "a":
-            href = attributes.get("href")
-            if href:
-                query = parse_qs(urlparse(href).query)
-                if query.get("video_type") == ["file"]:
-                    self.file_video_ids.extend(query.get("video_id", []))
+        elif tag == "a" and self._source_link_href is None:
+            self._source_link_href = attributes.get("href")
+            self._source_link_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title_parts.append(data)
+        if self._source_link_href is not None:
+            self._source_link_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "h2":
+            self._in_title = False
+        elif tag == "a" and self._source_link_href is not None:
+            link_text = "".join(self._source_link_text)
+            if "來源2" in link_text and self._source_link_href:
+                self.source_page_urls.append(self._source_link_href)
+            self._source_link_href = None
+            self._source_link_text = []
+
+
+class SourcePageParser(HTMLParser):
+    """Collect the first video source URL from a 來源2 page."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.source_urls: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        if tag.lower() != "source":
+            return
+        source = dict(attrs).get("src")
+        if source:
+            self.source_urls.append(source)
 
 
 def watch_url(frame_url: str) -> Optional[str]:
@@ -74,29 +108,37 @@ def fetch_page(url: str, timeout: float) -> str:
         return response.read().decode(encoding, errors="replace")
 
 
-def ntu_file_url(index: int, video_id: str) -> Optional[str]:
-    """Build the NTU MP4 URL used by the page's 來源2 file-video option."""
-    if not video_id.isdecimal():
-        return None
-    return (
-        f"{NTU_DOMAIN}/uploads/course_item_file/file/{video_id}/"
-        f"{COURSE_CODE}_YT{index:02d}V01.mp4"
-    )
+def clean_text(parts: list[str]) -> str:
+    """Collapse whitespace in text collected from HTML elements."""
+    return " ".join("".join(parts).split())
 
 
-def find_video_links(index: int, timeout: float) -> tuple[Optional[str], Optional[str]]:
-    """Return both links after fetching the course page exactly once."""
+def find_video_links(
+    index: int, timeout: float
+) -> tuple[str, Optional[str], Optional[str], Optional[str]]:
+    """Return the title and video links after fetching both relevant pages."""
+    course_page_url = COURSE_PAGE.format(index=index)
     parser = CoursePageParser()
-    parser.feed(fetch_page(COURSE_PAGE.format(index=index), timeout))
+    parser.feed(fetch_page(course_page_url, timeout))
 
-    youtube_link = next(
+    youtube_url = next(
         (link for source in parser.youtube_sources if (link := watch_url(source))), None
     )
-    ntu_link = next(
-        (link for video_id in parser.file_video_ids if (link := ntu_file_url(index, video_id))),
+    ntu_source_page_url = next(
+        (urljoin(course_page_url, source_page) for source_page in parser.source_page_urls),
         None,
     )
-    return youtube_link, ntu_link
+
+    ntu_source_url = None
+    if ntu_source_page_url:
+        source_parser = SourcePageParser()
+        source_parser.feed(fetch_page(ntu_source_page_url, timeout))
+        ntu_source_url = next(
+            (urljoin(ntu_source_page_url, source) for source in source_parser.source_urls),
+            None,
+        )
+
+    return clean_text(parser.title_parts), youtube_url, ntu_source_page_url, ntu_source_url
 
 
 def parse_args() -> argparse.Namespace:
@@ -108,8 +150,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("youtube_links.csv"),
-        help="CSV destination (default: youtube_links.csv)",
+        default=Path("ntu_links.csv"),
+        help="CSV destination (default: ntu_links.csv)",
     )
     parser.add_argument("--timeout", type=float, default=30, help="HTTP timeout in seconds")
     return parser.parse_args()
@@ -125,32 +167,39 @@ def main() -> int:
     failures = 0
     with args.output.open("w", newline="", encoding="utf-8") as output:
         writer = csv.DictWriter(
-            output, fieldnames=["index", "youtube_link", "ntu_link"]
+            output, fieldnames=["index", "title", "youtube_url", "ntu_source_url"]
         )
         writer.writeheader()
         for index in range(args.start, args.end + 1):
             try:
-                youtube_link, ntu_link = find_video_links(index, args.timeout)
+                title, youtube_url, ntu_source_page_url, ntu_source_url = find_video_links(
+                    index, args.timeout
+                )
             except (HTTPError, URLError, TimeoutError, OSError) as error:
                 failures += 1
-                youtube_link = ntu_link = None
+                title = youtube_url = ntu_source_page_url = ntu_source_url = None
                 print(f"{index}: request failed: {error}", file=sys.stderr)
             else:
-                if youtube_link is None or ntu_link is None:
+                missing = []
+                if not title:
+                    missing.append("title")
+                if youtube_url is None:
+                    missing.append("YouTube iframe")
+                if ntu_source_page_url is None:
+                    missing.append("來源2 page link")
+                if ntu_source_url is None:
+                    missing.append("NTU video source")
+                if missing:
                     failures += 1
-                    missing = []
-                    if youtube_link is None:
-                        missing.append("YouTube iframe")
-                    if ntu_link is None:
-                        missing.append("NTU file-video link")
                     print(f"{index}: missing {', '.join(missing)}", file=sys.stderr)
                 else:
-                    print(f"{index}: {youtube_link} | {ntu_link}", file=sys.stderr)
+                    print(f"{index}: {youtube_url} | {ntu_source_url}", file=sys.stderr)
             writer.writerow(
                 {
                     "index": index,
-                    "youtube_link": youtube_link or "",
-                    "ntu_link": ntu_link or "",
+                    "title": title or "",
+                    "youtube_url": youtube_url or "",
+                    "ntu_source_url": ntu_source_url or "",
                 }
             )
 

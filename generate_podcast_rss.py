@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 
-MAX_EPISODES = 20
+MAX_EPISODES = 176
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 CONTENT_NS = "http://purl.org/rss/1.0/modules/content/"
 SOURCE_COURSE_URL = "https://ocw.aca.ntu.edu.tw/courses/101S120"
@@ -31,6 +31,7 @@ ET.register_namespace("content", CONTENT_NS)
 @dataclass(frozen=True)
 class Episode:
     index: int
+    title: str
     source_url: str
     byte_length: int
 
@@ -67,12 +68,12 @@ def base_url(value: str) -> str:
     return value
 
 
-def read_first_episodes(csv_path: Path, count: int) -> list[tuple[int, str]]:
-    """Read the requested first numbered rows with non-empty NTU URLs."""
-    episodes: list[tuple[int, str]] = []
+def read_first_episodes(csv_path: Path, count: int) -> list[tuple[int, str, str]]:
+    """Read the requested first numbered rows with titles and NTU URLs."""
+    episodes: list[tuple[int, str, str]] = []
     with csv_path.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
-        required = {"index", "ntu_link"}
+        required = {"index", "title", "ntu_source_url"}
         missing = required - set(reader.fieldnames or [])
         if missing:
             raise ValueError(f"{csv_path} is missing CSV columns: {', '.join(sorted(missing))}")
@@ -84,19 +85,22 @@ def read_first_episodes(csv_path: Path, count: int) -> list[tuple[int, str]]:
                 index = int((row.get("index") or "").strip())
             except ValueError as error:
                 raise ValueError(f"Invalid episode index in {csv_path}: {row.get('index')!r}") from error
-            source_url = (row.get("ntu_link") or "").strip()
+            title = (row.get("title") or "").strip()
+            if not title:
+                raise ValueError(f"Episode {index} has an empty title")
+            source_url = (row.get("ntu_source_url") or "").strip()
             if not source_url:
-                raise ValueError(f"Episode {index} has an empty ntu_link")
-            public_url(source_url, f"episode {index} ntu_link")
-            episodes.append((index, source_url))
+                raise ValueError(f"Episode {index} has an empty ntu_source_url")
+            public_url(source_url, f"episode {index} ntu_source_url")
+            episodes.append((index, title, source_url))
 
     if len(episodes) < count:
         raise ValueError(f"{csv_path} contains only {len(episodes)} usable episodes; {count} are required")
 
-    indexes = [index for index, _ in episodes]
+    indexes = [index for index, _, _ in episodes]
     if indexes != list(range(1, count + 1)):
         raise ValueError(f"The first {count} CSV rows must be episodes 1 through {count}")
-    if len({url for _, url in episodes}) != count:
+    if len({url for _, _, url in episodes}) != count:
         raise ValueError(f"The first {count} episodes must have unique enclosure URLs")
     return episodes
 
@@ -198,7 +202,7 @@ def build_feed(
 
     for episode in episodes:
         item = ET.SubElement(channel, "item")
-        add_text(item, "title", f"紅樓夢：第 {episode.index:02d} 講")
+        add_text(item, "title", episode.title)
         guid = add_text(item, "guid", f"urn:ntu-ocw:101S120:episode:{episode.index:02d}")
         guid.set("isPermaLink", "false")
         published = start_date + timedelta(days=episode.index - 1)
@@ -222,9 +226,9 @@ def build_feed(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate the first 20 NTU OCW MP4 episodes as an Apple Podcasts RSS feed."
+        description="Generate the first 176 NTU OCW MP4 episodes as an Apple Podcasts RSS feed."
     )
-    parser.add_argument("--input", type=Path, default=Path("youtube_links.csv"), help="Input CSV (default: youtube_links.csv)")
+    parser.add_argument("--input", type=Path, default=Path("ntu_links.csv"), help="Input CSV (default: ntu_links.csv)")
     parser.add_argument("--output", type=Path, default=Path("podcast.xml"), help="RSS output (default: podcast.xml)")
     parser.add_argument(
         "--count",
@@ -263,10 +267,10 @@ def main() -> int:
         cover_url = public_url(args.cover_url or f"{public_base}/cover.jpg", "--cover-url")
         source_rows = read_first_episodes(args.input, args.count)
         episodes: list[Episode] = []
-        for index, source_url in source_rows:
+        for index, title, source_url in source_rows:
             print(f"Checking episode {index:02d}: {source_url}", file=sys.stderr)
             byte_length = media_length_and_range(source_url, args.timeout)
-            episodes.append(Episode(index, source_url, byte_length))
+            episodes.append(Episode(index, title, source_url, byte_length))
             print(f"  {byte_length:,} bytes", file=sys.stderr)
 
         tree = build_feed(

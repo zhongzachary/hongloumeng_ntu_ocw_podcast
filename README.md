@@ -2,7 +2,7 @@
 
 This repository contains a dependency-free `uv` script that generates an Apple
 Podcasts-compatible RSS video feed for the first NTU OCW MP4 links in
-`youtube_links.csv` (20 by default, or fewer with `--count`). The script uses
+`ntu_links.csv` (176 by default, or fewer with `--count`). The script uses
 the NTU URLs as enclosures, and checks each URL with `HEAD` and
 `Range: bytes=0-0` before writing the feed. It will not write an RSS file with
 guessed byte lengths.
@@ -34,18 +34,17 @@ submission.
 ## Link exporter
 
 This dependency-free Python script downloads course pages `1` through `205` for
-`101S120` once each, finds the embedded YouTube iframe and the `來源2` file-video
-identifier, and writes a CSV. It uses that identifier to construct the
-NTU-hosted MP4 URL, without making a second page request.
+`101S120`, finds the title and embedded YouTube iframe, follows the `來源2`
+video page, and extracts its MP4 `<source>` URL into a CSV.
 
 ```bash
-python3 get_youtube_links.py
+uv run python get_youtube_links.py
 ```
 
-The default output is `youtube_links.csv`, with `index`, `youtube_link`, and
-`ntu_link` columns.
+The default output is `ntu_links.csv`, with `index`, `title`, `youtube_url`, and
+`ntu_source_url` columns.
 Use `--start`, `--end`, and `--output` to limit a run or choose its destination:
 
 ```bash
-python3 get_youtube_links.py --start 1 --end 1 --output sample.csv
+uv run python get_youtube_links.py --start 1 --end 1 --output sample.csv
 ```
